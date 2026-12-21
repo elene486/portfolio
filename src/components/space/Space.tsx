@@ -35,9 +35,10 @@ export function Space({ children }: { children: ReactNode }) {
   }, [ready, off, reducedMotion]);
 
   return (
+    // Safari shows the page's own color behind its address bar, so the sky ends in that color.
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh bg-linear-to-b from-navy-950 to-navy-900"
+      className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh bg-linear-to-b from-navy-950 via-navy-900 via-65% to-navy-950 to-90%"
     >
       <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`}>
         {children}
