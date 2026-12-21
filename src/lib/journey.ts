@@ -18,6 +18,8 @@ export type Spot = {
 export const journey = {
   /** 0 is the first stop, 1 the second, and 1.5 is halfway between them. */
   target: 0,
+  /** When the current page opened. */
+  openedAt: 0,
   /** The planet the mouse is on. */
   hovered: null as PlanetId | null,
   /** The space the current page has left for each planet. */

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Google_Sans } from "next/font/google";
 import { Menu } from "@/components/Menu";
+import { PageTransition } from "@/components/PageTransition";
 import { StaticSky } from "@/components/StaticSky";
 import { Space } from "@/components/space/Space";
 import { profile } from "@/config/content";
@@ -23,7 +24,8 @@ export const viewport: Viewport = { themeColor: "#060c1f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={googleSans.variable}>
+    // data-scroll-behavior: menu jumps may glide, but a new page starts at once.
+    <html lang="en" data-scroll-behavior="smooth" className={googleSans.variable}>
       <body>
         <a
           href="#main"
@@ -36,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Space>
         <Menu />
         <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
       </body>
     </html>

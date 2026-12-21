@@ -20,7 +20,7 @@ type Props = {
 /** Everything 3D. Loaded on its own, after the text is already on screen. */
 export default function SpaceScene({ reducedMotion, onReady, onLost }: Props) {
   const [phone] = useState(() => window.matchMedia("(max-width: 767px), (pointer: coarse)").matches);
-  const [flight] = useState<Flight>(() => ({ at: null, calm: 0 }));
+  const [flight] = useState<Flight>(() => ({ at: null, calm: 0, speed: 0, travel: 0, stretch: 0 }));
   const maxRatio = phone ? stars.phone.maxPixelRatio : stars.desktop.maxPixelRatio;
   const [ratio, setRatio] = useState(() => Math.min(window.devicePixelRatio, maxRatio));
   const { fading, still } = useScrollJourney(reducedMotion);

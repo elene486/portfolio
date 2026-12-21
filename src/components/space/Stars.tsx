@@ -3,21 +3,24 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { stars as config, stops } from "@/config/journey";
+import { stars as config } from "@/config/journey";
 import { seededRandom } from "@/lib/random";
 import type { Flight } from "./CameraRig";
+import { FIELD_LENGTH, FIELD_START, moveStar } from "./starField";
+import { WarpLines } from "./WarpLines";
 
 // Runs once per star: where is it on screen, and how big?
 const vertexShader = /* glsl */ `
   attribute float aSize;
   attribute float aSeed;
-  uniform float uTime, uScale, uPixelRatio, uAspect, uCalm, uFadeStart, uFadeEnd;
+  uniform float uTime, uScale, uPixelRatio, uAspect, uCalm, uFadeStart, uFadeEnd, uTravel, uDim;
   uniform vec3 uPointer; // x, y, and how strongly the mouse pulls
   varying vec3 vColor;
   varying float vAlpha;
+  ${moveStar}
 
   void main() {
-    vec4 view = modelViewMatrix * vec4(position, 1.0);
+    vec4 view = modelViewMatrix * vec4(moveStar(position, uTravel), 1.0);
     float dist = max(-view.z, 0.001);
     gl_Position = projectionMatrix * view;
 
@@ -37,6 +40,7 @@ const vertexShader = /* glsl */ `
     float calm = uCalm * 1.12 - 0.06;
     vAlpha = min(1.0, size / smallest)
       * twinkle
+      * (1.0 - uDim)
       * (1.0 + nearMouse * 0.7)
       * smoothstep(calm - 0.06, calm + 0.06, aSeed) // hide some stars in calm areas
       * smoothstep(1.5, 8.0, dist)                  // fade out before hitting the camera
@@ -85,16 +89,13 @@ function makeStars(count: number, seed: number, place: Place) {
   return geometry;
 }
 
-const START = stops[0].position[2] + 10;
-const LENGTH = START - stops[stops.length - 1].position[2] + 160;
-
 /** Stars around the flight path. These rush past as you scroll. */
 const besideThePath: Place = (random) => {
   const angle = random() * Math.PI * 2;
   // Start at 9 so no star sits right in the camera's way.
   const distance = 9 + Math.sqrt(random()) * 75;
   return {
-    position: [Math.cos(angle) * distance, Math.sin(angle) * distance * 0.75, START - random() * LENGTH],
+    position: [Math.cos(angle) * distance, Math.sin(angle) * distance * 0.75, FIELD_START - random() * FIELD_LENGTH],
     size: 0.12 + random() ** 5 * 1.1,
   };
 };
@@ -118,7 +119,7 @@ export function Stars({ flight, mouse, phone, still }: Props) {
     [amount],
   );
   const [nearMaterial, farMaterial] = useMemo(() => {
-    const make = (fadeStart: number, fadeEnd: number) =>
+    const make = (fadeStart: number, fadeEnd: number, start: number, length: number) =>
       new THREE.ShaderMaterial({
         vertexShader,
         fragmentShader,
@@ -131,13 +132,18 @@ export function Stars({ flight, mouse, phone, still }: Props) {
           uFadeStart: { value: fadeStart },
           uFadeEnd: { value: fadeEnd },
           uPointer: { value: new THREE.Vector3() },
+          uStart: { value: start },
+          uLength: { value: length },
+          uTravel: { value: 0 },
+          uDim: { value: 0 },
         },
         vertexColors: true,
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       });
-    return [make(90, 150), make(900, 1000)];
+    // The far stars never travel, so their tunnel is simply big enough for all.
+    return [make(90, 150, FIELD_START, FIELD_LENGTH), make(900, 1000, 1000, 2000)];
   }, []);
 
   // Free the graphics memory when the star field goes away.
@@ -156,12 +162,17 @@ export function Stars({ flight, mouse, phone, still }: Props) {
       u.uCalm.value = flight.calm;
       u.uPointer.value.lerp(mouse, 1 - Math.exp(-6 * Math.min(delta, 0.1)));
     }
+    // In a warp, near stars turn into lines and far ones step back.
+    nearMaterial.uniforms.uTravel.value = flight.travel;
+    nearMaterial.uniforms.uDim.value = flight.stretch;
+    farMaterial.uniforms.uDim.value = flight.stretch * 0.6;
     backdrop.current?.position.copy(camera.position);
   });
 
   return (
     <>
       <points geometry={near} material={nearMaterial} frustumCulled={false} />
+      {!still && <WarpLines stars={near} flight={flight} />}
       <points ref={backdrop} geometry={far} material={farMaterial} frustumCulled={false} />
     </>
   );

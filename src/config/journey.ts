@@ -39,3 +39,17 @@ export const stars = {
   phone: { near: 1300, far: 750, maxPixelRatio: 2 },
   colors: ["#ffffff", "#ffffff", "#d6e2ff", "#ffe2a6", "#ffc9b0"],
 };
+
+/** The warp between a planet on the journey and its own page. */
+export const warp = {
+  /** How long the whole dive takes, in seconds. */
+  seconds: 1.3,
+  /** When the new page's text starts to fade in. */
+  textAfter: 0.8,
+  /** How much bigger the planet gets at the closest point. */
+  closeUp: 1.8,
+  /** How fast the stars rush past at full speed, in world units per second. */
+  starSpeed: 380,
+  /** How long the star lines get: how far a star moves in this many seconds. */
+  trail: 0.11,
+};

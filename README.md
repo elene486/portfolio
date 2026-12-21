@@ -15,7 +15,7 @@ Then open http://localhost:3000.
 
 - `src/config/content.ts`: all the words and links
 - `src/config/planets.ts`: planet colors, sizes and positions
-- `src/config/journey.ts`: camera stops, and how many stars each kind of device gets
+- `src/config/journey.ts`: camera stops, how many stars each kind of device gets, and the warp's length and speed
 - `src/config/constellation.ts`: the stars that spell EM
 
 ## Progress
@@ -23,6 +23,6 @@ Then open http://localhost:3000.
 - [x] Full site with text and layout
 - [x] Star field and camera path
 - [x] Georgian Shades planet
-- [ ] Warp transition
+- [x] Warp transition
 - [ ] Other planets and the constellation
 - [ ] Phone testing, speed and deployment

@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { stops } from "@/config/journey";
 import type { PlanetId } from "@/config/planets";
 import { journey, measureSpots } from "@/lib/journey";
@@ -68,9 +68,13 @@ export function useScrollJourney(reducedMotion: boolean) {
   }, [reducedMotion]);
 
   // Keep the 3D planets lined up with the page, and notice when one is hovered.
-  useEffect(() => {
+  // Measure before the new page is drawn, so the planet is never a frame behind.
+  useLayoutEffect(() => {
     measureSpots();
+    journey.openedAt = performance.now();
     journey.hovered = null;
+  }, [pathname]);
+  useEffect(() => {
     const hover = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const planet = (e.target as Element).closest?.<HTMLElement>("[data-planet]");
