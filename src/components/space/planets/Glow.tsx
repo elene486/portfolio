@@ -19,7 +19,7 @@ const vertexShader = /* glsl */ `
 
 const fragmentShader = /* glsl */ `
   uniform vec3 uColor;
-  uniform float uAlpha, uHover, uStrength;
+  uniform float uAlpha, uHover, uStrength, uInside;
   varying vec2 vPoint;
   void main() {
     float d = length(vPoint);
@@ -27,23 +27,32 @@ const fragmentShader = /* glsl */ `
     // Brighter on the side facing the sun.
     float side = 0.72 + 0.28 * dot(normalize(vPoint + 0.0001), normalize(vec2(-0.62, 0.5)));
     float glow = pow(fade, 2.6) * side * uStrength * (0.42 + uHover * 0.14);
+    glow *= mix(uInside, 1.0, smoothstep(0.8, 1.02, d));
     gl_FragColor = vec4(uColor, glow * uAlpha);
     #include <colorspace_fragment>
   }
 `;
 
+type Props = {
+  color: string;
+  uniforms: PlanetUniforms;
+  strength: number;
+  /** How much of the glow shows through the planet. Only matters for glass. */
+  inside: number;
+};
+
 /** A soft halo: one flat square behind the planet, much cheaper than blur. */
-export function Glow({ color, uniforms, strength }: { color: string; uniforms: PlanetUniforms; strength: number }) {
+export function Glow({ color, uniforms, strength, inside }: Props) {
   const material = useShaderMaterial(
     () => ({
       vertexShader,
       fragmentShader,
-      uniforms: { ...uniforms, uColor: { value: new THREE.Color(color) }, uStrength: { value: strength } },
+      uniforms: { ...uniforms, uColor: { value: new THREE.Color(color) }, uStrength: { value: strength }, uInside: { value: inside } },
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     }),
-    [uniforms, color, strength],
+    [uniforms, color, strength, inside],
   );
   return (
     <mesh renderOrder={1} frustumCulled={false} material={material}>

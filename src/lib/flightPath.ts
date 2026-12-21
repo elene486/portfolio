@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { stops } from "@/config/journey";
+import { FIELD_OF_VIEW, stops, VIEWING_DISTANCE } from "@/config/journey";
 
 export const LAST_STOP = stops.length - 1;
 
@@ -9,6 +9,9 @@ const path = new THREE.CatmullRomCurve3(
   "centripetal",
 );
 const tangent = new THREE.Vector3();
+
+/** The height of the view, in world units, at the distance where planets sit. */
+export const VIEW_HEIGHT = 2 * VIEWING_DISTANCE * Math.tan(THREE.MathUtils.degToRad(FIELD_OF_VIEW / 2));
 
 /**
  * Puts an object (usually the camera) on the flight path.
@@ -20,4 +23,12 @@ export function placeOnPath(object: THREE.Object3D, at: number) {
   // Turn halfway into the curve, like a passenger looking out of the front.
   const turn = Math.atan2(-tangent.x, -tangent.z);
   object.rotation.set(tangent.y * 0.4, turn * 0.5, turn * 0.15, "YXZ");
+}
+
+/** A stand-in for the camera, waiting at a stop. Used to line things up with it. */
+export function viewpointAt(stop: number) {
+  const object = new THREE.Object3D();
+  placeOnPath(object, stop);
+  object.updateMatrixWorld();
+  return object;
 }

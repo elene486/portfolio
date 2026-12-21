@@ -83,6 +83,3 @@ export const planets = {
 } satisfies Record<string, Planet>;
 
 export type PlanetId = keyof typeof planets;
-
-/** Planets that have a 3D version so far. The others stay as drawings. */
-export const planetsIn3D: PlanetId[] = ["georgian-shades"];

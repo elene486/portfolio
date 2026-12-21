@@ -22,17 +22,17 @@ export const journey = {
   openedAt: 0,
   /** The planet the mouse is on. */
   hovered: null as PlanetId | null,
-  /** The space the current page has left for each planet. */
-  spots: {} as Partial<Record<PlanetId, Spot>>,
+  /** The space the current page has left for each planet, and for the constellation. */
+  spots: {} as Partial<Record<PlanetId | "constellation", Spot>>,
 };
 
 /** Reads the page layout. Runs after every page change and resize. */
 export function measureSpots() {
   journey.spots = {};
-  for (const element of document.querySelectorAll<HTMLElement>("[data-planet]")) {
+  for (const element of document.querySelectorAll<HTMLElement>("[data-planet], [data-constellation]")) {
     const box = element.getBoundingClientRect();
     const restingScroll = element.closest<HTMLElement>("section[id]")?.offsetTop ?? 0;
-    journey.spots[element.dataset.planet as PlanetId] = {
+    journey.spots[(element.dataset.planet as PlanetId) ?? "constellation"] = {
       x: box.left + box.width / 2,
       y: box.top + box.height / 2 + window.scrollY - restingScroll,
       width: element.offsetWidth,

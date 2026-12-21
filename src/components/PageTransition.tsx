@@ -73,8 +73,10 @@ class Transition extends Component<Props> {
     const play = () => this.play(before.pathname, this.props.pathname, old);
     // After the back button, the browser restores the scroll position a moment
     // later, but still before it draws. Wait for that, then measure.
-    if (this.goingBack) requestAnimationFrame(play);
-    else play();
+    if (this.goingBack) {
+      startWarp(-1, null); // Hold the 3D planets still for that moment.
+      requestAnimationFrame(play);
+    } else play();
   }
 
   private play(oldPath: string, newPath: string, old: OldPage) {
@@ -111,7 +113,9 @@ class Transition extends Component<Props> {
         fill: "backwards",
       });
     }
-    if (reduced || !target || !to) return;
+    // With 3D on, the 3D scene moves the planet and the drawing stays hidden.
+    const in3D = document.documentElement.hasAttribute("data-planets-3d");
+    if (reduced || in3D || !target || !to) return;
     if (travels) movePlanet(target, from, to, direction);
     else if (newProject >= 0) {
       // From one planet to the next: it comes out of the distance.

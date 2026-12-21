@@ -24,5 +24,5 @@ Then open http://localhost:3000.
 - [x] Star field and camera path
 - [x] Georgian Shades planet
 - [x] Warp transition
-- [ ] Other planets and the constellation
+- [x] Other planets and the constellation
 - [ ] Phone testing, speed and deployment

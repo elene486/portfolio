@@ -81,7 +81,7 @@ html[data-space] .calm-sky {
   background: linear-gradient(transparent, var(--color-navy-900) 12%, var(--color-navy-900) 88%, transparent);
 }
 
-/* A drawn planet that steps aside for its 3D version. */
+/* A drawing that steps aside for its 3D version. */
 @utility stand-in {
   transition: opacity 1s;
   html[data-planets-3d] & {

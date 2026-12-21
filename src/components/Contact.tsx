@@ -7,7 +7,9 @@ export function Contact() {
       id="contact"
       className="mx-auto flex min-h-svh max-w-7xl flex-col items-center justify-center gap-10 px-5 py-24 text-center sm:px-10"
     >
-      <Constellation className="w-[min(82vw,34rem)]" />
+      <div data-constellation className="w-[min(82vw,34rem)]">
+        <Constellation className="stand-in w-full" />
+      </div>
       <div>
         <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em]">Let&rsquo;s talk</h2>
         <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed">

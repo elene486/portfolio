@@ -3,9 +3,10 @@
 import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useState } from "react";
+import { projects } from "@/config/content";
 import { FIELD_OF_VIEW, stars } from "@/config/journey";
 import { CameraRig, type Flight } from "./CameraRig";
-import { LetterPlanet } from "./planets/LetterPlanet";
+import { ConstellationStars } from "./ConstellationStars";
 import { Planet } from "./planets/Planet";
 import { Stars } from "./Stars";
 import { useMouse } from "./useMouse";
@@ -42,7 +43,8 @@ export default function SpaceScene({ reducedMotion, onReady, onLost }: Props) {
         {!still && <PerformanceMonitor onDecline={() => setRatio((r) => Math.max(0.75, r * 0.75))} />}
         <CameraRig flight={flight} mouse={mouse} still={still} />
         {/* With reduced motion the drawn planets stay, and scroll with the page. */}
-        {!still && <Planet id="georgian-shades" Body={LetterPlanet} flight={flight} mouse={mouse} phone={phone} />}
+        {!still && projects.map(({ id }) => <Planet key={id} id={id} flight={flight} mouse={mouse} phone={phone} />)}
+        {!still && <ConstellationStars flight={flight} />}
         <Stars flight={flight} mouse={mouse} phone={phone} still={still} />
       </Canvas>
     </div>

@@ -1,4 +1,4 @@
-import { planets, planetsIn3D, type Planet, type PlanetId } from "@/config/planets";
+import { planets, type Planet, type PlanetId } from "@/config/planets";
 
 type Props = {
   id: PlanetId;
@@ -17,7 +17,7 @@ export function PlanetArt({ id, className = "", replacedBy3D = false }: Props) {
   const Details = { letters: Letters, embers: Embers, electrons: Electrons, satellites: Satellites }[kind];
 
   return (
-    <svg viewBox="0 0 400 400" className={`${className} ${replacedBy3D && planetsIn3D.includes(id) ? "stand-in" : ""}`} aria-hidden overflow="visible">
+    <svg viewBox="0 0 400 400" className={`${className} ${replacedBy3D ? "stand-in" : ""}`} aria-hidden overflow="visible">
       <defs>
         <radialGradient id={`${id}-glow`}>
           <stop offset="55%" stopColor={colors.glow} stopOpacity="0.38" />

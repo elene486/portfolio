@@ -5,16 +5,16 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { ALPHABET, DOT, drawAlphabet, SHEET } from "@/lib/glyphs";
 import { seededRandom } from "@/lib/random";
-import { noise } from "./noise";
 import type { PlanetBodyProps } from "./Planet";
 import { project } from "./project";
+import { Surface } from "./Surface";
 import { useShaderMaterial } from "./useShaderMaterial";
 
 /** Georgian Shades: a warm coral planet with a ring of Georgian letters. */
 export function LetterPlanet(props: PlanetBodyProps) {
   return (
     <>
-      <Surface {...props} />
+      <Surface {...props} shader={clouds} />
       <LetterRing {...props} />
     </>
   );
@@ -22,28 +22,11 @@ export function LetterPlanet(props: PlanetBodyProps) {
 
 /* ------------------------------------------------------------- surface */
 
-const surfaceVertex = /* glsl */ `
-  varying vec3 vPoint;
-  ${project}
-  void main() {
-    vPoint = position; // On a ball of radius 1, this is also the direction out.
-    gl_Position = project(modelViewMatrix * vec4(position, 1.0));
-  }
-`;
-
-const surfaceFragment = /* glsl */ `
-  uniform vec3 uLight, uBase, uDark, uGlowColor, uSun, uEye;
-  uniform float uTime, uAlpha, uHover;
-  varying vec3 vPoint;
-  ${noise}
-
+const clouds = /* glsl */ `
   void main() {
     vec3 p = normalize(vPoint);
 
-    // Spin the pattern, not the ball, so the light stays where it is.
-    float turn = uTime * 0.045;
-    float c = cos(turn), s = sin(turn);
-    vec3 q = vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x);
+    vec3 q = spin(p, uTime * 0.045);
 
     // Bands of cloud, bent out of shape by noise.
     float swirl = fbm(q * vec3(1.8, 3.2, 1.8) + vec3(0.0, uTime * 0.012, 0.0));
@@ -77,7 +60,7 @@ const surfaceFragment = /* glsl */ `
     lit *= 1.0 - inRing * 0.3 * day;
 
     // A thin line of atmosphere along the edge.
-    float edge = 1.0 - max(dot(p, normalize(uEye - p)), 0.0);
+    float edge = edgeOf(p);
     lit += mix(uGlowColor, uLight, 0.45) * pow(edge, 3.2) * (0.12 + day * 0.75);
     lit *= 1.0 + uHover * 0.08;
 
@@ -85,31 +68,6 @@ const surfaceFragment = /* glsl */ `
     #include <colorspace_fragment>
   }
 `;
-
-function Surface({ planet, uniforms, phone }: PlanetBodyProps) {
-  const { light, base, dark, glow } = planet.colors;
-  const material = useShaderMaterial(
-    () => ({
-      vertexShader: surfaceVertex,
-      fragmentShader: surfaceFragment,
-      defines: { OCTAVES: phone ? 3 : 5 }, // less fine detail on phones
-      uniforms: {
-        ...uniforms,
-        uLight: { value: new THREE.Color(light) },
-        uBase: { value: new THREE.Color(base) },
-        uDark: { value: new THREE.Color(dark) },
-        uGlowColor: { value: new THREE.Color(glow) },
-      },
-      transparent: true,
-    }),
-    [uniforms, phone, light, base, dark, glow],
-  );
-  return (
-    <mesh renderOrder={0} material={material}>
-      <sphereGeometry args={[1, 96, 64]} />
-    </mesh>
-  );
-}
 
 /* ---------------------------------------------------------------- ring */
 
