@@ -28,7 +28,7 @@ export function Menu() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 ${open ? "bg-navy-950" : "bg-linear-to-b from-navy-950 via-navy-950/85 to-transparent"} lg:bg-transparent`}
+      className={`fixed inset-x-0 top-0 z-40 ${open ? "bg-navy-950" : "bg-linear-to-b from-navy-950 from-70% to-transparent"}`}
       onBlur={(e) => {
         // Close when keyboard focus leaves the menu.
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);

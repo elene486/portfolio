@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Google_Sans } from "next/font/google";
 import { Menu } from "@/components/Menu";
 import { StaticSky } from "@/components/StaticSky";
+import { Space } from "@/components/space/Space";
 import { profile } from "@/config/content";
 import "./globals.css";
 
@@ -30,7 +31,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <StaticSky />
+        <Space>
+          <StaticSky />
+        </Space>
         <Menu />
         <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
           {children}

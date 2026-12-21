@@ -1,6 +1,6 @@
 # Elene Mildiani's portfolio
 
-A journey through space where each project is a planet. Built with Next.js, TypeScript and Tailwind. The 3D version, with React Three Fiber, is in progress.
+A journey through space where each project is a planet. Built with Next.js, TypeScript and Tailwind. The 3D parts use React Three Fiber, GSAP ScrollTrigger and Lenis, and are still in progress.
 
 ## Run it
 
@@ -15,12 +15,13 @@ Then open http://localhost:3000.
 
 - `src/config/content.ts`: all the words and links
 - `src/config/planets.ts`: planet colors, sizes and positions
+- `src/config/journey.ts`: camera stops, and how many stars each kind of device gets
 - `src/config/constellation.ts`: the stars that spell EM
 
 ## Progress
 
 - [x] Full site with text and layout
-- [ ] Star field and camera path
+- [x] Star field and camera path
 - [ ] Georgian Shades planet
 - [ ] Warp transition
 - [ ] Other planets and the constellation

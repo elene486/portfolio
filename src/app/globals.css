@@ -27,6 +27,7 @@ body {
 /* Sections have their own top space, so menu jumps line up with the screen. */
 section[id] {
   scroll-margin-top: -5rem;
+  outline: none;
 }
 
 h1,
@@ -54,6 +55,16 @@ p {
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* Lenis does the smoothing once it is running. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* The 3D sky dims its own stars around the About text. */
+html[data-space] .calm-sky {
+  background: none;
 }
 
 /* A text link with a gold underline that is always visible. */
