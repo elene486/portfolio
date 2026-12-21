@@ -8,7 +8,8 @@ import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { stops } from "@/config/journey";
-import { journey } from "@/lib/journey";
+import type { PlanetId } from "@/config/planets";
+import { journey, measureSpots } from "@/lib/journey";
 
 gsap.registerPlugin(ScrollTrigger);
 // Phone browsers resize the page when the address bar hides. Ignore that.
@@ -65,6 +66,24 @@ export function useScrollJourney(reducedMotion: boolean) {
       lenis.current = null;
     };
   }, [reducedMotion]);
+
+  // Keep the 3D planets lined up with the page, and notice when one is hovered.
+  useEffect(() => {
+    measureSpots();
+    journey.hovered = null;
+    const hover = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const planet = (e.target as Element).closest?.<HTMLElement>("[data-planet]");
+      journey.hovered = (planet?.dataset.planet as PlanetId) ?? null;
+    };
+    document.addEventListener("pointerover", hover);
+    ScrollTrigger.addEventListener("refresh", measureSpots); // after a resize
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    return () => {
+      document.removeEventListener("pointerover", hover);
+      ScrollTrigger.removeEventListener("refresh", measureSpots);
+    };
+  }, [pathname]);
 
   // Follow the scroll on the home page, or wait at one planet on its own page.
   useEffect(() => {

@@ -22,7 +22,7 @@ Then open http://localhost:3000.
 
 - [x] Full site with text and layout
 - [x] Star field and camera path
-- [ ] Georgian Shades planet
+- [x] Georgian Shades planet
 - [ ] Warp transition
 - [ ] Other planets and the constellation
 - [ ] Phone testing, speed and deployment

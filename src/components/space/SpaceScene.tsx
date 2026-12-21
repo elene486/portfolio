@@ -3,8 +3,10 @@
 import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useState } from "react";
-import { stars } from "@/config/journey";
+import { FIELD_OF_VIEW, stars } from "@/config/journey";
 import { CameraRig, type Flight } from "./CameraRig";
+import { LetterPlanet } from "./planets/LetterPlanet";
+import { Planet } from "./planets/Planet";
 import { Stars } from "./Stars";
 import { useMouse } from "./useMouse";
 import { useScrollJourney } from "./useScrollJourney";
@@ -29,8 +31,8 @@ export default function SpaceScene({ reducedMotion, onReady, onLost }: Props) {
       <Canvas
         dpr={ratio}
         frameloop={still ? "demand" : "always"}
-        camera={{ fov: 50, near: 0.1, far: 1000 }}
-        gl={{ antialias: false, alpha: true, stencil: false, powerPreference: "high-performance" }}
+        camera={{ fov: FIELD_OF_VIEW, near: 0.1, far: 1000 }}
+        gl={{ antialias: true, alpha: true, stencil: false, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
           onReady();
@@ -39,6 +41,8 @@ export default function SpaceScene({ reducedMotion, onReady, onLost }: Props) {
         {/* If the frame rate drops, draw fewer pixels. */}
         {!still && <PerformanceMonitor onDecline={() => setRatio((r) => Math.max(0.75, r * 0.75))} />}
         <CameraRig flight={flight} mouse={mouse} still={still} />
+        {/* With reduced motion the drawn planets stay, and scroll with the page. */}
+        {!still && <Planet id="georgian-shades" Body={LetterPlanet} flight={flight} mouse={mouse} phone={phone} />}
         <Stars flight={flight} mouse={mouse} phone={phone} still={still} />
       </Canvas>
     </div>

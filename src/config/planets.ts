@@ -1,16 +1,17 @@
 /**
- * Every planet's look and place in space. Change values here and both the
- * drawn planets (now) and the 3D planets (later steps) follow.
- *
- * position: [x, y, z]. The camera flies toward negative z, so a smaller z is
- * further along the journey. Positive x is to the right.
+ * Every planet's look, size and place. Change values here and both the drawn
+ * planets and the 3D planets follow.
  */
 export type PlanetKind = "letters" | "embers" | "electrons" | "satellites";
 
 export type Planet = {
   kind: PlanetKind;
-  position: [x: number, y: number, z: number];
-  radius: number;
+  /** How far along the flight it is. Smaller numbers are further away. */
+  z: number;
+  /** 1 fills the space the page leaves for it. 1.2 is 20% bigger. */
+  size: number;
+  /** Nudges it sideways and up, measured in planet widths. */
+  offset: [x: number, y: number];
   /** Which side of the screen the planet sits on; the text takes the other. */
   side: "left" | "right";
   colors: {
@@ -25,8 +26,9 @@ export type Planet = {
 export const planets = {
   "georgian-shades": {
     kind: "letters",
-    position: [5, 0, -40],
-    radius: 3.4,
+    z: -40,
+    size: 1,
+    offset: [0, 0],
     side: "right",
     colors: {
       light: "#ffc2a1",
@@ -38,8 +40,9 @@ export const planets = {
   },
   cooked: {
     kind: "embers",
-    position: [-5, 0.5, -80],
-    radius: 2.8,
+    z: -80,
+    size: 1,
+    offset: [0, 0],
     side: "left",
     colors: {
       light: "#8a4a2c",
@@ -51,8 +54,9 @@ export const planets = {
   },
   "periodic-table": {
     kind: "electrons",
-    position: [5, -0.5, -120],
-    radius: 3,
+    z: -120,
+    size: 1,
+    offset: [0, 0],
     side: "right",
     colors: {
       light: "#eafffb",
@@ -64,8 +68,9 @@ export const planets = {
   },
   servicelog: {
     kind: "satellites",
-    position: [-5, 0, -160],
-    radius: 3.2,
+    z: -160,
+    size: 1,
+    offset: [0, 0],
     side: "left",
     colors: {
       light: "#5fb3b3",
@@ -78,3 +83,6 @@ export const planets = {
 } satisfies Record<string, Planet>;
 
 export type PlanetId = keyof typeof planets;
+
+/** Planets that have a 3D version so far. The others stay as drawings. */
+export const planetsIn3D: PlanetId[] = ["georgian-shades"];

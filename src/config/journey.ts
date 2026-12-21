@@ -15,12 +15,16 @@ export type Stop = {
 };
 
 /** How far in front of a planet the camera waits. */
-const VIEWING_DISTANCE = 13;
+export const VIEWING_DISTANCE = 13;
+
+/** The camera's vertical field of view, in degrees. */
+export const FIELD_OF_VIEW = 50;
 
 const planetStops: Stop[] = projects.map(({ id }) => {
-  const [x, y, z] = planets[id].position;
-  // Swinging a little away from each planet turns the flight into a curve.
-  return { id, position: [x * -0.35, y + 0.4, z + VIEWING_DISTANCE], calm: 0.15 };
+  const { side, z } = planets[id];
+  // Swinging from side to side turns the flight into a curve. Each swing also
+  // carries the camera away from the planet it is leaving.
+  return { id, position: [side === "right" ? 2 : -2, 0.4, z + VIEWING_DISTANCE], calm: 0.15 };
 });
 
 export const stops: Stop[] = [
@@ -32,6 +36,6 @@ export const stops: Stop[] = [
 
 export const stars = {
   desktop: { near: 2600, far: 1300, maxPixelRatio: 2 },
-  phone: { near: 1300, far: 750, maxPixelRatio: 1.5 },
+  phone: { near: 1300, far: 750, maxPixelRatio: 2 },
   colors: ["#ffffff", "#ffffff", "#d6e2ff", "#ffe2a6", "#ffc9b0"],
 };

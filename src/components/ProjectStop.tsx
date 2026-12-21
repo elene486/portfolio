@@ -18,11 +18,12 @@ export function ProjectStop({ project }: { project: Project }) {
         href={href}
         tabIndex={-1}
         aria-hidden
+        data-planet={project.id}
         className={`mx-auto block w-[min(84vw,26rem)] transition-transform duration-700 ease-out hover:scale-[1.03] lg:row-start-1 lg:w-full ${
           onLeft ? "lg:col-span-7 lg:col-start-1 lg:-ml-16" : "lg:col-span-7 lg:col-start-6 lg:ml-16"
         }`}
       >
-        <PlanetArt id={project.id} className="w-full" />
+        <PlanetArt id={project.id} className="w-full" replacedBy3D />
       </Link>
 
       <div className={`lg:row-start-1 ${onLeft ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-5 lg:col-start-1"}`}>

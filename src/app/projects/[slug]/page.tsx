@@ -27,10 +27,12 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="relative">
-      <PlanetArt
-        id={project.id}
+      <div
+        data-planet={project.id}
         className="pointer-events-none absolute -right-28 -top-10 w-[22rem] sm:-right-24 sm:w-[32rem] lg:-right-20 lg:-top-24 lg:w-[52rem]"
-      />
+      >
+        <PlanetArt id={project.id} className="w-full" replacedBy3D />
+      </div>
       <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-60 sm:px-10 sm:pt-72 lg:pt-40">
         <Link href={`/#${project.id}`} className="link inline-block py-1 text-lg font-medium">
           Back to the journey

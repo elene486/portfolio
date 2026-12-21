@@ -26,9 +26,12 @@ export function Space({ children }: { children: ReactNode }) {
   }, []);
 
   const ready = state === "ready";
+  const off = state === "off";
   useEffect(() => {
+    document.documentElement.toggleAttribute("data-no-3d", off);
     document.documentElement.toggleAttribute("data-space", ready);
-  }, [ready]);
+    document.documentElement.toggleAttribute("data-planets-3d", ready && !reducedMotion);
+  }, [ready, off, reducedMotion]);
 
   return (
     <div

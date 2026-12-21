@@ -51,15 +51,12 @@ p {
   border-radius: 4px;
 }
 
+/* Without 3D, let the browser smooth the menu jumps. With 3D, Lenis does it.
+   Never both, and never on first load, where a glide would get cut short. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html[data-no-3d] {
     scroll-behavior: smooth;
   }
-}
-
-/* Lenis does the smoothing once it is running. */
-html.lenis {
-  scroll-behavior: auto;
 }
 
 /* The 3D sky dims its own stars around the About text. */
@@ -82,4 +79,12 @@ html[data-space] .calm-sky {
 /* Covers most stars behind long text, with soft edges. */
 @utility calm-sky {
   background: linear-gradient(transparent, var(--color-navy-900) 12%, var(--color-navy-900) 88%, transparent);
+}
+
+/* A drawn planet that steps aside for its 3D version. */
+@utility stand-in {
+  transition: opacity 1s;
+  html[data-planets-3d] & {
+    opacity: 0;
+  }
 }
