@@ -59,7 +59,7 @@ export function Menu() {
             ))}
           </ul>
         </div>
-        <ul id="menu-list" hidden={!open} className="pb-6 lg:hidden">
+        <ul id="menu-list" hidden={!open} className="pb-6 sideways:columns-2 lg:hidden">
           {items.map((item) => (
             <li key={item.href}>
               <Link href={item.href} onClick={() => setOpen(false)} className="block py-3 text-xl font-medium">

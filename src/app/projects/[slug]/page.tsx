@@ -29,11 +29,11 @@ export default async function ProjectPage({ params }: Props) {
     <article className="relative">
       <div
         data-planet={project.id}
-        className="pointer-events-none absolute -right-28 -top-10 w-[22rem] sm:-right-24 sm:w-[32rem] lg:-right-20 lg:-top-24 lg:w-[52rem]"
+        className="pointer-events-none absolute -right-28 -top-10 w-[22rem] sm:-right-24 sm:w-[32rem] sideways:w-[24rem] lg:-right-20 lg:-top-24 lg:w-[52rem]"
       >
         <PlanetArt id={project.id} className="w-full" replacedBy3D />
       </div>
-      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-60 sm:px-10 sm:pt-72 lg:pt-40">
+      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-60 sm:px-10 sm:pt-72 sideways:pt-24 lg:pt-40">
         <Link href={`/#${project.id}`} className="link inline-block py-1 text-lg font-medium">
           Back to the journey
         </Link>
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
           {project.status && <span className="block text-teal">{project.status}</span>}
         </p>
         {project.links.length > 0 && (
-          <p className="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-lg font-medium">
+          <p className="mt-7 flex flex-wrap gap-x-7 gap-y-5 text-lg font-medium">
             {project.links.map((l) => (
               <a key={l.href} className="link" href={l.href}>
                 {l.label}

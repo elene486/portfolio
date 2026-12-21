@@ -1,13 +1,13 @@
 "use client";
 
 import { PerformanceMonitor } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
 import { useState } from "react";
 import { projects } from "@/config/content";
 import { FIELD_OF_VIEW, stars } from "@/config/journey";
 import { CameraRig, type Flight } from "./CameraRig";
 import { ConstellationStars } from "./ConstellationStars";
 import { Planet } from "./planets/Planet";
+import { SpaceCanvas } from "./SpaceCanvas";
 import { Stars } from "./Stars";
 import { useMouse } from "./useMouse";
 import { useScrollJourney } from "./useScrollJourney";
@@ -29,7 +29,8 @@ export default function SpaceScene({ reducedMotion, onReady, onLost }: Props) {
 
   return (
     <div className={`size-full transition-opacity duration-300 ${fading ? "opacity-0" : "opacity-100"}`}>
-      <Canvas
+      <SpaceCanvas
+        onError={onLost}
         dpr={ratio}
         frameloop={still ? "demand" : "always"}
         camera={{ fov: FIELD_OF_VIEW, near: 0.1, far: 1000 }}
@@ -46,7 +47,7 @@ export default function SpaceScene({ reducedMotion, onReady, onLost }: Props) {
         {!still && projects.map(({ id }) => <Planet key={id} id={id} flight={flight} mouse={mouse} phone={phone} />)}
         {!still && <ConstellationStars flight={flight} />}
         <Stars flight={flight} mouse={mouse} phone={phone} still={still} />
-      </Canvas>
+      </SpaceCanvas>
     </div>
   );
 }

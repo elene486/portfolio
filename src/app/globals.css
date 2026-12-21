@@ -13,6 +13,9 @@
   --font-sans: var(--font-google-sans), system-ui, sans-serif;
 }
 
+/* A phone held sideways: wide, but very little height. */
+@custom-variant sideways (@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px));
+
 html {
   background: var(--color-navy-950);
   color-scheme: dark;
@@ -71,6 +74,13 @@ html[data-space] .calm-sky {
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
   transition: text-decoration-color 200ms;
+  /* An invisible border, so the link is big enough for a thumb. */
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -9px -8px;
+  }
   &:hover {
     text-decoration-color: var(--color-gold);
   }

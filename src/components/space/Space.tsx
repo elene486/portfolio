@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Fallback } from "./Fallback";
 
 const SpaceScene = dynamic(() => import("./SpaceScene"), { ssr: false });
 
@@ -79,18 +80,4 @@ function useReducedMotion() {
     () => window.matchMedia(REDUCED).matches,
     () => false,
   );
-}
-
-/** React's way to catch a crash in part of the page. It has to be a class. */
-class Fallback extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch() {
-    this.props.onError();
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
 }

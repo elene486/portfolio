@@ -1,6 +1,6 @@
 # Elene Mildiani's portfolio
 
-A journey through space where each project is a planet. Built with Next.js, TypeScript and Tailwind. The 3D parts use React Three Fiber, GSAP ScrollTrigger and Lenis, and are still in progress.
+A journey through space where each project is a planet. Built with Next.js, TypeScript and Tailwind. The 3D parts use React Three Fiber, GSAP ScrollTrigger and Lenis. Every planet is made in code, with no 3D model files.
 
 ## Run it
 

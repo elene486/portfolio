@@ -18,7 +18,7 @@ export function Hero() {
           </span>
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink lg:mt-8 lg:text-[1.375rem]">{profile.role}</p>
-        <p className="mt-5 flex flex-wrap gap-x-7 gap-y-3 text-lg font-medium lg:mt-7">
+        <p className="mt-5 flex flex-wrap gap-x-7 gap-y-5 text-lg font-medium lg:mt-7">
           <a className="link" href={`mailto:${profile.email}`}>Email me</a>
           <a className="link" href={profile.github}>GitHub</a>
           <a className="link" href={profile.linkedin}>LinkedIn</a>

@@ -12,14 +12,14 @@ export function ProjectStop({ project }: { project: Project }) {
     <section
       id={project.id}
       aria-labelledby={`${project.id}-title`}
-      className="mx-auto grid min-h-svh max-w-7xl content-center items-center gap-4 px-5 py-20 sm:px-10 lg:grid-cols-12 lg:gap-8"
+      className="mx-auto grid min-h-svh max-w-7xl content-center items-center gap-4 px-5 py-20 sm:px-10 sideways:grid-cols-[2fr_3fr] sideways:gap-8 sideways:pb-6 lg:grid-cols-12 lg:gap-8"
     >
       <Link
         href={href}
         tabIndex={-1}
         aria-hidden
         data-planet={project.id}
-        className={`mx-auto block w-[min(84vw,26rem)] transition-transform duration-700 ease-out hover:scale-[1.03] lg:row-start-1 lg:w-full ${
+        className={`mx-auto block w-[min(84vw,26rem)] sideways:w-full transition-transform duration-700 ease-out hover:scale-[1.03] lg:row-start-1 lg:w-full ${
           onLeft ? "lg:col-span-7 lg:col-start-1 lg:-ml-16" : "lg:col-span-7 lg:col-start-6 lg:ml-16"
         }`}
       >
@@ -33,7 +33,7 @@ export function ProjectStop({ project }: { project: Project }) {
         <p className="mt-4 text-xl font-medium leading-snug text-gold lg:text-2xl">{project.tagline}</p>
         {project.summary && <p className="mt-4 max-w-lg text-lg leading-relaxed">{project.summary}</p>}
         <p className="mt-4 text-mist">{project.tech.join(", ")}</p>
-        <p className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg font-medium">
+        <p className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-5 text-lg font-medium">
           <Link
             href={href}
             className="rounded-full bg-gold px-6 py-3 text-navy-950 transition-colors hover:bg-[#ffdc94]"

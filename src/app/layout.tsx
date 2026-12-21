@@ -18,6 +18,9 @@ const googleSans = Google_Sans({
 export const metadata: Metadata = {
   title: { default: `${profile.name}, software and AI engineering student`, template: `%s | ${profile.name}` },
   description: profile.role,
+  // What people see when the link is shared. The picture is opengraph-image.png.
+  openGraph: { type: "website", siteName: profile.name },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#060c1f" };
