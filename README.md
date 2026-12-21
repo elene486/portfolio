@@ -1,5 +1,7 @@
 # Elene Mildiani's portfolio
 
+**Live site: https://elene-mildiani.vercel.app**
+
 A journey through space where each project is a planet. Built with Next.js, TypeScript and Tailwind. The 3D parts use React Three Fiber, GSAP ScrollTrigger and Lenis. Every planet is made in code, with no 3D model files.
 
 ## Run it
@@ -25,4 +27,4 @@ Then open http://localhost:3000.
 - [x] Georgian Shades planet
 - [x] Warp transition
 - [x] Other planets and the constellation
-- [ ] Phone testing, speed and deployment
+- [x] Phone testing, speed and deployment
