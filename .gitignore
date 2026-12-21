@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*
+.vercel
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+# local review screenshots
+screenshots

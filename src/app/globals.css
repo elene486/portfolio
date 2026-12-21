@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #060c1f;
+  --color-navy-900: #0a1330;
+  --color-navy-800: #13204a;
+  --color-navy-600: #34467f;
+  --color-gold: #f6c667;
+  --color-coral: #ff8a6b;
+  --color-teal: #6fd6c8;
+  --color-ink: #f6f1e4;
+  --color-mist: #b9c2dc;
+  --font-sans: var(--font-google-sans), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-navy-950);
+  color-scheme: dark;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Sections have their own top space, so menu jumps line up with the screen. */
+section[id] {
+  scroll-margin-top: -5rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-navy-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A text link with a gold underline that is always visible. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms;
+  &:hover {
+    text-decoration-color: var(--color-gold);
+  }
+}
+
+/* Covers most stars behind long text, with soft edges. */
+@utility calm-sky {
+  background: linear-gradient(transparent, var(--color-navy-900) 12%, var(--color-navy-900) 88%, transparent);
+}
