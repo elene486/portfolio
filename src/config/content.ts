@@ -94,11 +94,31 @@ export const projects: Project[] = [
     id: "periodic-table",
     name: "3D Periodic Table",
     short: "Chemistry in 3D",
-    tagline: "A periodic table in 3D for chemistry students.",
-    tech: ["Three.js", "Next.js"],
-    links: [],
-    // TODO(Elene): what students can do with it, what you built, code and live links.
-    details: [],
+    tagline: "An interactive 3D periodic table for students, teachers and anyone curious about chemistry.",
+    summary:
+      "I wanted students to see what elements really look like, not just read numbers in a table. Copper is the first element, and I'm building 10 elements one at a time.",
+    tech: ["Next.js", "TypeScript", "React Three Fiber", "Three.js", "Tailwind", "Claude Code"],
+    status: "In progress",
+    // TODO(Elene): add the live link.
+    links: [{ label: "Code on GitHub", href: "https://github.com/elene486/periodic-table-3d" }],
+    details: [
+      {
+        title: "A copper nugget made in code",
+        text: "The realistic 3D nugget is made fully in code, with no downloaded models. You can rotate it and zoom in.",
+      },
+      {
+        title: "Every number has a source",
+        text: "A facts section for students links every number to where it came from: PubChem or CIAAW.",
+      },
+      {
+        title: "Works on phones",
+        text: "It has touch controls and a reduced motion setting.",
+      },
+      {
+        title: "Working on next",
+        text: "A scroll journey from the nugget into its crystal structure, the atom and the nucleus.",
+      },
+    ],
   },
   {
     id: "servicelog",

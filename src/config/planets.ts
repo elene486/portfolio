@@ -59,11 +59,11 @@ export const planets = {
     offset: [0, 0],
     side: "right",
     colors: {
-      light: "#eafffb",
-      base: "#7fd8ce",
-      dark: "#1d4f63",
+      light: "#f2a271",
+      base: "#c4652f",
+      dark: "#54240f",
       accent: "#f6c667",
-      glow: "#6fd6c8",
+      glow: "#d07a42",
     },
   },
   servicelog: {
